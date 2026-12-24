@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="t d">
+<title id="t">Delegated purchase approval with Auth0 and Stripe</title><desc id="d">The buyer grants an exact quote. Server verifies token and reserves a single checkout grant atomically before creating one test session.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#b7f9d3"/></marker></defs>
+<rect width="1200" height="680" rx="18" fill="#0b1722"/>
+<g font-family="Arial, sans-serif">
+<text x="44" y="55" fill="#f1f8ff" font-size="31" font-weight="700">One approved quote. One test Checkout Session.</text>
+<text x="44" y="86" fill="#a4bfd2" font-size="17">Identity, transaction approval and redemption are three separate checks.</text>
+<g stroke="#597c92" stroke-width="2" fill="#173043"><rect x="44" y="126" width="330" height="126" rx="12"/><rect x="436" y="126" width="330" height="126" rx="12"/><rect x="828" y="126" width="328" height="126" rx="12"/></g>
+<g fill="#eafaef" font-size="22" font-weight="700"><text x="62" y="160">1. Agent JWT</text><text x="454" y="160">2. Immutable proposal</text><text x="846" y="160">3. Buyer approval</text></g>
+<g fill="#bdd1de" font-size="17"><text x="62" y="190">RS256, issuer, audience, exp</text><text x="62" y="217">Authorized client, subject, scope</text><text x="454" y="190">Catalog fixes price and total</text><text x="454" y="217">SHA-256 quote digest</text><text x="846" y="190">CIBA request / independent buyer</text><text x="846" y="217">Exact quote + grant expiry</text></g>
+<g stroke="#b7f9d3" stroke-width="3" fill="none" marker-end="url(#arrow)"><path d="M374 190H428"/><path d="M766 190H820"/><path d="M992 252V310"/></g>
+<rect x="44" y="315" width="1112" height="186" rx="14" fill="#14392e" stroke="#72e3a3" stroke-width="2"/>
+<text x="66" y="352" fill="#e1ffef" font-size="23" font-weight="700">4. SQLite atomic single-use redemption</text>
+<g fill="#20483e" stroke="#84c9a5"><rect x="66" y="370" width="333" height="91" rx="8"/><rect x="433" y="370" width="333" height="91" rx="8"/><rect x="800" y="370" width="333" height="91" rx="8"/></g>
+<g fill="#e1ffef" font-size="19" font-weight="700"><text x="85" y="397">Verify exact grant</text><text x="451" y="397">Reserve checkout</text><text x="818" y="397">Persist result</text></g>
+<g fill="#c9eddb" font-size="16"><text x="85" y="423">Owner + client + quote + expiry</text><text x="85" y="447">Deny all unapproved or altered requests</text><text x="451" y="423">BEGIN IMMEDIATE, claim lease</text><text x="451" y="447">Stable order-based idempotency key</text><text x="818" y="423">Existing session reused on replay</text><text x="818" y="447">Uncertain call: same key only</text></g>
+<g stroke="#b7f9d3" stroke-width="2.5" fill="none" marker-end="url(#arrow)"><path d="M399 416H425"/><path d="M766 416H792"/><path d="M600 501V544"/></g>
+<rect x="310" y="547" width="580" height="85" rx="12" fill="#173043" stroke="#597c92"/><text x="332" y="581" fill="#f1f8ff" font-size="23" font-weight="700">5. Stripe sandbox hosted Checkout</text><text x="332" y="607" fill="#b5ccda" font-size="17">Fixed Price, one test Session. No payment or fulfillment claim.</text>
+</g></svg>

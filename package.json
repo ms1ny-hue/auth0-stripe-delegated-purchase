@@ -1,0 +1,6 @@
+{
+ "name":"auth0-stripe-delegated-purchase","version":"0.1.0","private":true,"type":"module",
+ "engines":{"node":">=22.13"},
+ "scripts":{"test":"node --test test/*.test.mjs","demo":"node scripts/demo.mjs","start":"node --env-file=.env src/main.mjs"},
+ "dependencies":{"jose":"6.3.1","stripe":"23.4.0"}
+}

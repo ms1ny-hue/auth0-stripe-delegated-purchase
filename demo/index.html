@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try a bounded AI-agent purchase: review a fixed quote, approve as the buyer, deny tampering, and issue one sandbox checkout session.">
+<title>Delegated Purchase Lab | Auth0 + Stripe</title>
+<style>
+:root{color-scheme:dark;--ink:#09131d;--panel:#122635;--line:#304a5c;--text:#f0f7fc;--muted:#acc1d1;--green:#75edb2;--amber:#ffd584;--red:#ffabab}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#143a3a,transparent 48%),var(--ink);font:16px/1.55 system-ui,sans-serif;color:var(--text)}main{max-width:1220px;margin:auto;padding:36px 28px 60px}a{color:var(--green);overflow-wrap:anywhere}.eyebrow{color:var(--green);font-size:.76rem;letter-spacing:.13em;font-weight:750;text-transform:uppercase}.tag{font-size:.78rem;color:var(--muted);padding:5px 10px;border:1px solid var(--line);border-radius:99px}header{display:flex;justify-content:space-between;align-items:center;gap:14px}h1{font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.06;letter-spacing:-.045em;margin:20px 0 13px}h2{margin:0 0 9px;font-size:1.16rem}p{margin:0;color:var(--muted)}.intro{max-width:850px;font-size:1.05rem}.note{border:1px solid #47866c;border-left:4px solid var(--green);background:#15392f;color:#d4f7e4;padding:12px 15px;border-radius:9px;margin:20px 0}.catalog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:20px 0}.catalog button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:#142c3b;border:1px solid #436075;border-radius:11px;min-height:79px;padding:12px;text-align:left;color:var(--text);cursor:pointer}.catalog button[aria-pressed=true]{background:#194638;border-color:var(--green)}.catalog small{font-weight:600;color:var(--muted)}.catalog strong{font-size:.98rem}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}.metric,.panel{border:1px solid var(--line);border-radius:15px;background:linear-gradient(140deg,#172c3b,#102130);padding:17px}.metric span{font-size:.8rem;color:var(--muted);display:block;font-weight:650}.metric strong{font-size:1.35rem;line-height:1.2;display:block;margin-top:5px}.metric strong.good{color:var(--green)}.metric strong.wait{color:var(--amber)}.metric strong.bad{color:var(--red)}.workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:14px}.sub{font-size:.86rem;margin-bottom:13px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.controls label{display:grid;gap:5px;font-size:.85rem;color:var(--muted);font-weight:650}.controls input{min-width:0;width:100%;background:#0a1b28;border:1px solid #4e6a7e;border-radius:8px;color:var(--text);font:inherit;padding:9px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px}.actions button,.reset{background:#21394e;border:1px solid #4a697f;border-radius:8px;color:#f0f7fc;padding:10px 11px;text-align:left;min-height:47px;font:650 .86rem/1.3 system-ui;cursor:pointer}.actions .approve{background:#20503b;border-color:#5cc58f;color:#dbfcea}.actions button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}button:not(:disabled):hover{border-color:var(--green)}.review{border-radius:10px;background:#0d1d2b;padding:13px;border:1px solid #385469}.review h3{font-size:.92rem;margin:0 0 7px;color:var(--green)}.row{display:flex;justify-content:space-between;gap:15px;padding:7px 0;border-bottom:1px solid #294356;font-size:.88rem}.row span{color:var(--muted)}.row strong{text-align:right}.code{font-family:ui-monospace,monospace;font-size:.78rem;overflow-wrap:anywhere}.small{font-size:.82rem;margin:10px 0}.log{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-height:420px;overflow:auto}.log li{display:grid;grid-template-columns:auto 1fr;gap:9px;border:1px solid #344c5f;background:#0f1e2b;padding:11px;border-radius:9px}.log li span{color:var(--muted);font-size:.74rem;font-weight:800;min-width:48px}.log li b{display:block;font-size:.88rem}.log li p{font-size:.81rem}.log li.ok span{color:var(--green)}.log li.warn span{color:var(--amber)}.log li.fail span{color:var(--red)}.log-status{border-top:1px solid var(--line);margin-top:16px;padding-top:13px;color:#e4eff9;font-size:.88rem}.boundary{font-size:.84rem;margin-top:18px}.boundary strong{color:#ddf5e9}.footer{margin-top:24px;font-size:.85rem;color:var(--muted)}@media(max-width:800px){.workbench{grid-template-columns:1fr}.catalog,.grid{grid-template-columns:1fr 1fr}}@media(max-width:420px){main{padding:24px 13px}.panel,.metric{padding:13px}.metric strong{font-size:1.18rem}header{align-items:flex-start}.actions{grid-template-columns:1fr}.catalog button{min-height:70px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body><main>
+<header><span class="eyebrow">AFHQ / identity and commerce lab</span><span class="tag">Browser simulation</span></header>
+<h1>Let the agent shop.<br>Keep the buyer in control.</h1>
+<p class="intro">An agent can prepare a purchase, but can't create Checkout until the buyer has approved a specific item, quantity, merchant and amount. See the difference between an OAuth permission and a single-use purchase grant.</p>
+<div class="note"><strong>Try without credentials.</strong> This UI simulates token and approval decisions. The separate reference backend uses real JOSE signature verification, SQLite transaction state and configurable Auth0 CIBA / Stripe sandbox adapters. No real payment is collected.</div>
+<h2>01 / Choose a purchase</h2>
+<section class="catalog" aria-label="Synthetic products">
+<button id="sku-lamp" data-sku="desk-lamp" aria-pressed="false"><small>Retail</small><strong>Desk lamp / $39</strong></button>
+<button id="sku-travel" data-sku="museum-pass" aria-pressed="false"><small>Travel</small><strong>Museum pass / $24</strong></button>
+<button id="sku-education" data-sku="workshop-seat" aria-pressed="true"><small>Education</small><strong>Workshop seat / $28</strong></button>
+<button id="sku-tools" data-sku="tool-reservation" aria-pressed="false"><small>Equipment</small><strong>Tool reservation / $45</strong></button>
+</section>
+<section class="grid" aria-label="State">
+<div class="metric"><span>Agent authorization</span><strong class="good" id="auth-state">Valid</strong></div>
+<div class="metric"><span>Buyer approval</span><strong class="wait" id="approval-state">Not requested</strong></div>
+<div class="metric"><span>Checkout sessions created</span><strong id="session-count">0</strong></div>
+<div class="metric"><span>Actual payments</span><strong id="payments-count">0</strong></div>
+</section>
+<div class="workbench">
+<section class="panel"><h2>02 / Agent proposes, buyer decides</h2><p class="sub">Synthetic Demo Store • server ceiling $60 per proposal • USD</p>
+<div class="controls"><label>Quantity (1–3)<input type="number" id="quantity" min="1" max="3" step="1" value="1"></label><label>Delegated budget (USD)<input type="number" id="budget" min="0.01" max="60" step="0.01" value="30"></label></div>
+<div class="actions">
+<button id="propose">Create fixed quote</button><button id="wrong-token">Try invalid OAuth token</button>
+<button id="agent-approve" disabled>Agent tries self-approval</button><button id="before-approval" disabled>Try Checkout now</button>
+<button id="approve" class="approve" disabled>Buyer approves this quote</button><button id="deny" disabled>Buyer denies</button>
+<button id="tamper" disabled>Try changed amount</button><button id="checkout" disabled>Create sandbox Checkout</button>
+<button id="replay" disabled>Replay redeemed grant</button><button id="expire" disabled>Expire unused grant</button>
+</div>
+<div class="review"><h3>Immutable buyer review</h3>
+<div class="row"><span>Merchant</span><strong>Demo Store</strong></div>
+<div class="row"><span>Purchase</span><strong id="review-item">Not proposed</strong></div>
+<div class="row"><span>Approved maximum</span><strong id="review-budget">Not proposed</strong></div>
+<div class="row"><span>Exact Checkout amount</span><strong id="review-total">Not proposed</strong></div>
+<div class="row"><span>Quote reference</span><strong id="review-ref" class="code">None</strong></div></div>
+<p class="small">Changing the form after proposal does not change the stored quote. The buyer's approval is valid only for the displayed quote.</p>
+<button class="reset" id="reset">Reset simulation</button>
+</section>
+<section class="panel"><h2>03 / Authorization decision log</h2><p class="sub">Every operation shows its result and effect. These are simulated responses, not cloud-service telemetry.</p>
+<ol class="log" id="log" aria-live="polite"></ol>
+<p class="log-status" id="status" role="status">Create a fixed quote to begin.</p>
+<p class="boundary"><strong>Boundaries:</strong> Checkout creation does not prove that money moved. The grant controls creation of one test Checkout Session, not later payment completion, shipping, seat availability or refunds.</p>
+</section></div>
+<div class="footer"><strong>Build it:</strong> <a href="https://github.com/ms1ny-hue/auth0-stripe-delegated-purchase">Source, local tests and coding-agent skill</a> · <a href="https://agenticfinancehq.com/">Agentic Finance HQ</a> · <a href="https://auth0.com/blog/how-personal-agents-sign-in-with-poppy/">Auth0 on Poppy</a> · <a href="https://auth0.com/blog/add-human-approval-ai-agents-ciba/">Auth0 on CIBA</a> · <a href="https://docs.stripe.com/api/checkout/sessions/create">Stripe Checkout</a>
+<p class="small">Independent educational reference. The browser exercise and local tests do not demonstrate Poppy conformance, Auth0 tenant execution, or a live Stripe payment.</p></div>
+</main>
+<script>
+'use strict';(()=>{const $=id=>document.getElementById(id);
+const catalog={'desk-lamp':{label:'Desk lamp',cents:3900},'museum-pass':{label:'Museum pass',cents:2400},'workshop-seat':{label:'Workshop seat',cents:2800},'tool-reservation':{label:'Tool reservation',cents:4500}};
+const usd=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
+let sku='workshop-seat',s,seq=0;
+function add(status,title,why,kind){s.log.unshift({status,title,why,kind});s.note=why}
+function reset(){s={quote:null,state:'Not requested',sessions:0,log:[],note:'Create a fixed quote to begin.'};add('READY','No purchase grant exists.','Agent has a synthetic OAuth permission to propose a purchase, but not buyer approval.','');render()}
+function render(){
+ $('approval-state').textContent=s.state;$('approval-state').className=['Approved','Redeemed'].includes(s.state)?'good':['Denied','Expired'].includes(s.state)?'bad':'wait';
+ $('session-count').textContent=String(s.sessions);$('status').textContent=s.note;
+ $('review-item').textContent=s.quote?s.quote.qty+' × '+s.quote.label:'Not proposed';
+ $('review-budget').textContent=s.quote?usd(s.quote.max):'Not proposed';$('review-total').textContent=s.quote?usd(s.quote.total):'Not proposed';$('review-ref').textContent=s.quote?s.quote.ref:'None';
+ $('propose').disabled=!!s.quote;$('agent-approve').disabled=s.state!=='Pending';$('before-approval').disabled=s.state!=='Pending';$('approve').disabled=s.state!=='Pending';$('deny').disabled=s.state!=='Pending';$('tamper').disabled=s.state!=='Approved';$('checkout').disabled=s.state!=='Approved';$('expire').disabled=s.state!=='Approved';$('replay').disabled=s.state!=='Redeemed';
+ $('log').replaceChildren();for(const r of s.log){const li=document.createElement('li'),label=document.createElement('span'),box=document.createElement('div'),title=document.createElement('b'),why=document.createElement('p');li.className=r.kind;label.textContent=r.status;title.textContent=r.title;why.textContent=r.why;box.append(title,why);li.append(label,box);$('log').append(li)}
+}
+document.querySelectorAll('[data-sku]').forEach(b=>b.onclick=()=>{sku=b.dataset.sku;document.querySelectorAll('[data-sku]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('propose').onclick=()=>{const qty=Number($('quantity').value),max=Math.round(Number($('budget').value)*100),item=catalog[sku],total=qty*item.cents;if(!Number.isInteger(qty)||qty<1||qty>3||!Number.isFinite(max)||max<1||max>6000){add('400','Invalid delegation limits','Choose 1–3 units and a positive budget no greater than $60.','fail');render();return}if(total>max){add('403','Budget exceeded',usd(total)+' is above the authorized '+usd(max)+' limit. No proposal or Checkout.','fail');render();return}s.quote={qty,max,total,label:item.label,ref:'SIM-'+String(++seq).padStart(4,'0')};s.state='Pending';add('201','Fixed quote created','Server priced the item and bound this quote to the synthetic buyer and authorized agent.','ok');render()};
+$('wrong-token').onclick=()=>{add('401','OAuth issuer or signature invalid','Reject before reading purchase data or making a Checkout call.','fail');render()};
+$('agent-approve').onclick=()=>{add('403','Agent cannot approve on buyer behalf','Propose/redeem scopes cannot substitute for the independent buyer approval role.','fail');render()};
+$('before-approval').onclick=()=>{add('403','Approval required','A valid agent access token cannot substitute for a transaction grant.','fail');render()};
+$('approve').onclick=()=>{s.state='Approved';add('200','Buyer approved exact quote','Single-use grant now covers '+s.quote.qty+' × '+s.quote.label+', '+usd(s.quote.total)+', Demo Store.','ok');render()};
+$('deny').onclick=()=>{s.state='Denied';add('200','Buyer declined','No purchase grant exists; no Checkout can be created.','warn');render()};
+$('tamper').onclick=()=>{add('409','Quote digest mismatch','Changing amount, merchant, item or quantity requires a fresh buyer decision.','fail');render()};
+$('checkout').onclick=()=>{s.state='Redeemed';s.sessions=1;add('200','One synthetic Checkout session','A transactional grant reservation fixes the idempotency key. This simulation creates no real payment.','ok');render()};
+$('replay').onclick=()=>{add('200','Existing Checkout reused','The consumed grant points to the same session; the count remains one.','ok');render()};
+$('expire').onclick=()=>{s.state='Expired';add('409','Grant expired','No Checkout may be initiated using this unused grant. Obtain a fresh buyer approval.','warn');render()};
+$('reset').onclick=reset;reset();})();
+</script>
+</body></html>

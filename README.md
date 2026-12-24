@@ -111,3 +111,8 @@ Before deploying to real users add authenticated user-to-agent delegation and re
 - [Stripe: Fulfill orders](https://docs.stripe.com/checkout/fulfillment)
 
 Independent educational reference, no official Auth0, Poppy or Stripe affiliation. No paid service, live payment, Auth0 account creation, or production deployment is needed to run local tests.
+
+## Related implementation guides
+
+- [Spending policies and human approval](https://agenticfinancehq.com/resources/build-notes#agent-guardrails-human-approval-rules-stripe)
+- [Browser-agent checkout tool discovery](https://agenticfinancehq.com/resources/build-notes#webmcp-storefront-and-stripe-checkout-browser-agents)
